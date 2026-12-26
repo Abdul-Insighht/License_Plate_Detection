@@ -1,5 +1,10 @@
 # Automatic License Plate Recognition (YOLOv8 + OCR + FastAPI + SQLite)
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Web%20API-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
+
 End-to-end **Automatic License Plate Detection & Recognition (ALPR)** system featuring custom-trained **YOLO plate weights**, OCR text extraction, **SQLite** plate logging, a **FastAPI** web interface, and a batch video CLI runner.
 
 ## Key Features
@@ -8,6 +13,14 @@ End-to-end **Automatic License Plate Detection & Recognition (ALPR)** system fea
 - **Persistent Plate Logging**: Stores recognized license plate strings and timestamps in a local SQLite database.
 
 ![Sample Output](./output_sample.png)
+
+## System Pipeline
+```mermaid
+flowchart LR
+  A["Traffic Video / Image Upload"] --> B["Custom YOLO Plate Detector"]
+  B --> C["OCR Text Extraction"]
+  C --> D["SQLite Plate Log & Web UI"]
+```
 
 ## Project Structure
 ```
