@@ -1,11 +1,11 @@
 # Automatic License Plate Recognition (YOLOv8 + OCR + FastAPI + SQLite)
 
-End-to-end **Automatic License Plate Detection & Recognition (ALPR)** system featuring custom-trained **YOLO (`best_licence_patedt15.pt`)**, OCR text extraction, **SQLite** plate logging (`license_plate.db`, `sqldb.py`), a **FastAPI** web server (`main.py`, `index.html`), and a batch video CLI runner (`app.py`).
+End-to-end **Automatic License Plate Detection & Recognition (ALPR)** system featuring custom-trained **YOLO plate weights**, OCR text extraction, **SQLite** plate logging, a **FastAPI** web interface, and a batch video CLI runner.
 
 ## Key Features
-- **Custom Plate Detector**: Trained weights (`Projects/notebook/best_licence_patedt15.pt`) tailored for license plate localization (`conf_threshold=0.5`).
-- **Dual Entrypoints**: Run offline video processing via `app.py` (`LicensePlateDetector`) or launch the FastAPI upload/dashboard web app via `main.py`.
-- **Persistent Plate Logs**: Stores recognized plates and timestamps in `license_plate.db` (`sqldb.py`).
+- **Custom-Trained Plate Localization**: Uses fine-tuned YOLO weights tailored for license plate detection across 1080p traffic footage.
+- **Dual Execution Modes**: Supports both offline batch video processing and an interactive FastAPI web upload frontend.
+- **Persistent Plate Logging**: Stores recognized license plate strings and timestamps in a local SQLite database.
 
 ![Sample Output](./output_sample.png)
 
@@ -13,10 +13,10 @@ End-to-end **Automatic License Plate Detection & Recognition (ALPR)** system fea
 ```
 License_Plate_Detection/
 ├── main.py                      # FastAPI web server & template routes
-├── app.py                       # CLI batch video LicensePlateDetector runner
+├── app.py                       # CLI batch video detector runner
 ├── index.html                   # Web frontend
 ├── sqldb.py / license_plate.db  # SQLite persistence for detected plates
-├── Projects/notebook/           # Training notebook & best_licence_patedt15.pt weights
+├── Projects/notebook/           # Training notebook & custom YOLO weights
 ├── Projects/video/              # Sample 1080p test videos
 ├── output_sample.png            # Sample detection output
 └── requirements.txt
